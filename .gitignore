@@ -6,3 +6,4 @@ logs/*.jsonl
 .pytest_cache/
 data/circulars/*.pdf
 .claude/
+live_check_report.md
