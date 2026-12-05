@@ -71,7 +71,7 @@ class OpenAICompatClient:
         import httpx
         r = httpx.post(f"{self.base_url}/chat/completions",
                        headers={"Authorization": f"Bearer {self.key}"},
-                       json={"model": self.model, "max_tokens": 1024, "temperature": 0,
+                       json={"model": self.model, "max_tokens": config.MAX_OUT_TOKENS, "temperature": 0,
                              "messages": to_openai_messages(system, messages),
                              "tools": to_openai_tools(tools)},
                        timeout=self.timeout)
