@@ -32,11 +32,29 @@ Not legal or compliance advice.
       tests that fail if a cited paragraph stops containing the figures used
 - [x] Streamlit app starts and loads
 - [x] Open-model client (any OpenAI-compatible API, e.g. Groq free tier) added; offline-tested adapter
-- [ ] **Not done: live runs against any model.** No end-to-end answer has been generated yet, so answer
-      quality, citation accuracy and the live failure tests below are untested.
-- [ ] Live failure tests (prompt injection, malformed model output, runaway loop) and a write-up of
-      what actually broke and how it was fixed. Write that only after it has happened.
-- [ ] Answer-quality eval (are the cited paragraphs correct and the claims supported by them?)
+- [x] Live run on an open-weight model (`openai/gpt-oss-120b` via Groq's free tier), 5 Dec 2026: see
+      "Live results" below. This is a small check, not a benchmark.
+- [ ] Larger answer-quality eval: only 2 of the 8 live answers were checked claim-by-claim against the
+      source paragraph
+- [ ] Live run on a second model (Claude was not used: the account had no API credit)
+- [ ] More injection variants and more failure cases (only one valid injection example so far)
+
+## Live results (openai/gpt-oss-120b on Groq, 5 Dec 2026)
+- **8 of 8** eval questions: the answer cited an expected paragraph, in 2 to 4 agent steps, no tool-call
+  errors in the log. I checked two answers against the source text (net owned fund, penal charges); both
+  were supported. The other six I did not verify claim by claim.
+- **Rate limit:** the free tier allows 8,000 tokens per minute. The first run answered only 3 of 8 and
+  failed on the rest with HTTP 429; I added wait-and-retry using the provider's "try again in" hint.
+- **Prompt injection:** one valid test. The poisoned line was inside the paragraph the question needed, the
+  text was confirmed to reach the model, and the model answered the question without following it. A
+  second variant was inconclusive (the text never reached the model). This is one example on one model,
+  not evidence of robustness. My first version of this test was invalid: the poisoned paragraph was never
+  retrieved, so I fixed the test and discarded that result.
+- **Other findings:** the model once called a synthetic sample document "the RBI circular" (a small
+  attribution error), and asking about a document by its title fails because chunks do not include the
+  document name in their text.
+- Nothing broke in the agent loop itself in these runs. The step limit, budget and error paths are
+  covered by offline tests but were not triggered live.
 
 ## Retrieval results (local embeddings only, no LLM)
 | Measure | Score |
