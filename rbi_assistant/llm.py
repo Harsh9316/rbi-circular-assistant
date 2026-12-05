@@ -75,7 +75,9 @@ class OpenAICompatClient:
                              "messages": to_openai_messages(system, messages),
                              "tools": to_openai_tools(tools)},
                        timeout=self.timeout)
-        r.raise_for_status()
+        if r.status_code >= 400:
+            # Keep the provider's own message (e.g. unknown model, rate limit, bad key).
+            raise RuntimeError(f"{r.status_code} from {self.base_url} using model '{self.model}': {r.text[:300]}")
         return from_openai_response(r.json())
 
 

@@ -46,3 +46,15 @@ def test_malformed_tool_arguments_become_a_rejectable_error_not_a_crash(store, l
 
     r = Agent(Fake(), store, logger).ask("q")
     assert r.trace[0]["error"] is True and r.stop_reason == "done"
+
+
+def test_http_error_keeps_provider_message(monkeypatch):
+    import httpx
+    import pytest
+    from rbi_assistant.llm import OpenAICompatClient
+
+    monkeypatch.setenv("FAKE_KEY", "x")
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: type("R", (), {"status_code": 404,
+                        "text": '{"error":{"message":"model not found"}}'})())
+    with pytest.raises(RuntimeError, match="model not found"):
+        OpenAICompatClient("http://x/v1", "no-such-model", "FAKE_KEY").create("s", [{"role": "user", "content": "q"}], [])
