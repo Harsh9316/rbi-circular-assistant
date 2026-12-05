@@ -31,7 +31,8 @@ Not legal or compliance advice.
 - [x] Rules in `rbi_assistant/rules.py` rebuilt from the real paragraphs, with source citations and
       tests that fail if a cited paragraph stops containing the figures used
 - [x] Streamlit app starts and loads
-- [ ] **Not done: live runs against Claude.** No end-to-end answer has been generated yet, so answer
+- [x] Open-model client (any OpenAI-compatible API, e.g. Groq free tier) added; offline-tested adapter
+- [ ] **Not done: live runs against any model.** No end-to-end answer has been generated yet, so answer
       quality, citation accuracy and the live failure tests below are untested.
 - [ ] Live failure tests (prompt injection, malformed model output, runaway loop) and a write-up of
       what actually broke and how it was fixed. Write that only after it has happened.
@@ -70,11 +71,13 @@ Read the cited paragraphs yourself before relying on any number.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...                      # needed for the chat app and live tests
+# Default provider is Claude (needs ANTHROPIC_API_KEY). To use an open model through an OpenAI-compatible API:
+export RBI_PROVIDER=openai_compat GROQ_API_KEY=...   # RBI_BASE_URL / RBI_MODEL / RBI_API_KEY_ENV override defaults
 python -m rbi_assistant.ingest data/circulars     # first run downloads a ~80 MB embedding model
 streamlit run app.py
 pytest -q
 python -m evals.retrieval_eval evals/questions.json 4
+python -m scripts.live_check 8                  # live questions + injection check -> live_check_report.md
 ```
 
 ## Failure modes covered by offline tests

@@ -1,7 +1,8 @@
 import streamlit as st
 
 from rbi_assistant import config
-from rbi_assistant.agent import Agent, ClaudeClient
+from rbi_assistant.agent import Agent
+from rbi_assistant.llm import make_client
 from rbi_assistant.store import ChromaStore
 
 st.set_page_config(page_title="RBI Circular Assistant", layout="wide")
@@ -12,7 +13,7 @@ st.caption("Answers come only from the ingested documents and carry citations. "
 
 @st.cache_resource
 def get_agent():
-    return Agent(ClaudeClient(), ChromaStore(config.CHROMA_PATH))
+    return Agent(make_client(), ChromaStore(config.CHROMA_PATH))
 
 
 if "chat" not in st.session_state:

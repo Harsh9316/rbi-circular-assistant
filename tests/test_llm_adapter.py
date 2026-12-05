@@ -1,0 +1,48 @@
+import json
+
+from rbi_assistant.llm import from_openai_response, to_openai_messages, to_openai_tools
+from rbi_assistant.tools import TOOL_SPECS
+
+
+def test_message_conversion_round_trip_shape():
+    msgs = [
+        {"role": "user", "content": "q"},
+        {"role": "assistant", "content": [{"type": "text", "text": "looking"},
+                                          {"type": "tool_use", "id": "c1", "name": "search_circulars",
+                                           "input": {"query": "ltv"}}]},
+        {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "c1", "content": "{}",
+                                      "is_error": False}]},
+    ]
+    out = to_openai_messages("SYS", msgs)
+    assert out[0] == {"role": "system", "content": "SYS"}
+    assert out[2]["tool_calls"][0]["function"]["arguments"] == json.dumps({"query": "ltv"})
+    assert out[3] == {"role": "tool", "tool_call_id": "c1", "content": "{}"}
+
+
+def test_tools_conversion_uses_parameters():
+    t = to_openai_tools(TOOL_SPECS)
+    assert t[0]["function"]["name"] == "search_circulars" and "properties" in t[0]["function"]["parameters"]
+
+
+def test_response_parsing_with_tool_call_and_usage():
+    data = {"choices": [{"message": {"content": None, "tool_calls": [
+        {"id": "x", "function": {"name": "search_circulars", "arguments": '{"query": "a"}'}}]}}],
+        "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+    r = from_openai_response(data)
+    assert r.content[0].type == "tool_use" and r.content[0].input == {"query": "a"}
+    assert (r.usage.input_tokens, r.usage.output_tokens) == (10, 5)
+
+
+def test_malformed_tool_arguments_become_a_rejectable_error_not_a_crash(store, logger):
+    from rbi_assistant.agent import Agent
+    bad = {"choices": [{"message": {"content": None, "tool_calls": [
+        {"id": "x", "function": {"name": "search_circulars", "arguments": '{"query": '}}]}}], "usage": {}}
+    good = {"choices": [{"message": {"content": "done"}}], "usage": {}}
+    seq = iter([from_openai_response(bad), from_openai_response(good)])
+
+    class Fake:
+        def create(self, *a):
+            return next(seq)
+
+    r = Agent(Fake(), store, logger).ask("q")
+    assert r.trace[0]["error"] is True and r.stop_reason == "done"

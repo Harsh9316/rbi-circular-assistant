@@ -1,7 +1,10 @@
 from __future__ import annotations
 import os
 
-MODEL = os.getenv("RBI_MODEL", "claude-sonnet-5-5")
+PROVIDER = os.getenv("RBI_PROVIDER", "anthropic")          # "anthropic" or "openai_compat"
+BASE_URL = os.getenv("RBI_BASE_URL", "https://api.groq.com/openai/v1")
+API_KEY_ENV = os.getenv("RBI_API_KEY_ENV", "GROQ_API_KEY")  # name of the env var holding the key
+MODEL = os.getenv("RBI_MODEL", "claude-sonnet-5-5" if PROVIDER == "anthropic" else "llama-3.3-70b-versatile")
 MAX_STEPS = int(os.getenv("RBI_MAX_STEPS", "6"))          # hard cap on agent loop iterations
 MAX_TOKENS_BUDGET = int(os.getenv("RBI_MAX_TOKENS", "20000"))  # total in+out tokens per question
 TOP_K = int(os.getenv("RBI_TOP_K", "4"))
