@@ -1,0 +1,10 @@
+SAMPLE DOCUMENT - synthetic text written for testing. Not an RBI circular.
+
+1. Scope
+This sample policy applies to housing loans extended by a non-banking financial company.
+
+2. Loan to value
+The loan amount must not exceed 75 percent of the assessed property value for a housing loan.
+
+3. Fair practices
+The lender must disclose all fees and the annual percentage rate to the borrower in writing before disbursal.

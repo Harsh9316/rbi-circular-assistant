@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.chroma/
+logs/*.jsonl
+.env
+.pytest_cache/
+data/circulars/*.pdf
+.claude/

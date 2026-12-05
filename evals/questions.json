@@ -1,0 +1,284 @@
+[
+ {
+  "question": "What is the maximum LTV a housing finance company can give on a home loan above 75 lakh rupees?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 58"
+   }
+  ]
+ },
+ {
+  "question": "Is there a different LTV cap for smaller housing loans, say up to 30 lakh?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 58"
+   }
+  ]
+ },
+ {
+  "question": "What is the minimum net owned fund needed to start a housing finance business?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 16"
+   }
+  ]
+ },
+ {
+  "question": "What minimum capital ratio and Tier 1 ratio must an HFC maintain?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 20"
+   }
+  ]
+ },
+ {
+  "question": "Must an HFC have a board-approved policy for valuing properties and empanelling valuers?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 215"
+   }
+  ]
+ },
+ {
+  "question": "What do the HFC directions say about penal charges in loan accounts?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 174"
+   }
+  ]
+ },
+ {
+  "question": "Which rule limits how much an NBFC or HFC can lend to a single borrower for subscribing to an IPO?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 104"
+   },
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 55"
+   }
+  ]
+ },
+ {
+  "question": "Can an HFC lend against its own shares?",
+  "expected": [
+   {
+    "doc": "hfc_directions_2025",
+    "section": "para 56"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 105"
+   }
+  ]
+ },
+ {
+  "question": "How long must a borrower be allowed to exit a digital loan without penalty?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 10"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 11"
+   }
+  ]
+ },
+ {
+  "question": "Into whose bank account must a digital loan be disbursed?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 9"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 10"
+   }
+  ]
+ },
+ {
+  "question": "What is the cap on default loss guarantee cover as a share of the loan portfolio?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 23"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 24"
+   }
+  ]
+ },
+ {
+  "question": "Within how many days of being overdue must a lender invoke a default loss guarantee?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 26"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 27"
+   }
+  ]
+ },
+ {
+  "question": "Does a lender have to give borrowers a key fact statement for digital loans?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 8"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 9"
+   }
+  ]
+ },
+ {
+  "question": "What consent is needed before a digital lending app collects a borrower's data?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 12"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 13"
+   }
+  ]
+ },
+ {
+  "question": "Must lenders report their digital lending apps to the RBI, and where?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 17"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 18"
+   }
+  ]
+ },
+ {
+  "question": "How should lending done through digital apps be reported to credit bureaus?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 16"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 17"
+   }
+  ]
+ },
+ {
+  "question": "What due diligence must a lender do before signing up a lending service provider?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 5"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 6"
+   }
+  ]
+ },
+ {
+  "question": "How must complaints from digital borrowers be handled by the lender?",
+  "expected": [
+   {
+    "doc": "digital_lending_2025",
+    "section": "para 11"
+   },
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 12"
+   }
+  ]
+ },
+ {
+  "question": "What is the maximum tenor of a bullet-repayment consumption loan against gold?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 38"
+   }
+  ]
+ },
+ {
+  "question": "What LTV ratio applies to a gold loan of 3 lakh rupees for consumption?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 43"
+   }
+  ]
+ },
+ {
+  "question": "Does the LTV have to be maintained during the whole tenor of a gold loan?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 44"
+   }
+  ]
+ },
+ {
+  "question": "What share of household income can monthly loan repayments take up for a microfinance loan?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 55"
+   }
+  ]
+ },
+ {
+  "question": "How much can a single NBFC contribute as partial credit enhancement to a bond issue?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 85"
+   }
+  ]
+ },
+ {
+  "question": "What is the minimum tenor of a bond for which partial credit enhancement is provided?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 96"
+   }
+  ]
+ },
+ {
+  "question": "What LTV must an NBFC with assets of 100 crore keep when lending against listed shares?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 106"
+   }
+  ]
+ },
+ {
+  "question": "What conditions apply to demand or call loans granted by an NBFC?",
+  "expected": [
+   {
+    "doc": "nbfc_credit_facilities_2025",
+    "section": "para 107"
+   }
+  ]
+ }
+]
