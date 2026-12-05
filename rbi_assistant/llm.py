@@ -4,6 +4,8 @@ messages, tools and responses to and from that shape, so the agent code does not
 from __future__ import annotations
 import json
 import os
+import re
+import time
 from types import SimpleNamespace as NS
 
 from . import config
@@ -67,18 +69,22 @@ class OpenAICompatClient:
         if not self.key:
             raise RuntimeError(f"Set {api_key_env} in your environment (do not hard-code the key).")
 
-    def create(self, system, messages, tools):
+    def create(self, system, messages, tools, max_retries: int = 6):
         import httpx
-        r = httpx.post(f"{self.base_url}/chat/completions",
-                       headers={"Authorization": f"Bearer {self.key}"},
-                       json={"model": self.model, "max_tokens": config.MAX_OUT_TOKENS, "temperature": 0,
-                             "messages": to_openai_messages(system, messages),
-                             "tools": to_openai_tools(tools)},
-                       timeout=self.timeout)
-        if r.status_code >= 400:
-            # Keep the provider's own message (e.g. unknown model, rate limit, bad key).
-            raise RuntimeError(f"{r.status_code} from {self.base_url} using model '{self.model}': {r.text[:300]}")
-        return from_openai_response(r.json())
+        body = {"model": self.model, "max_tokens": config.MAX_OUT_TOKENS, "temperature": 0,
+                "messages": to_openai_messages(system, messages), "tools": to_openai_tools(tools)}
+        for attempt in range(max_retries + 1):
+            r = httpx.post(f"{self.base_url}/chat/completions",
+                           headers={"Authorization": f"Bearer {self.key}"}, json=body, timeout=self.timeout)
+            if r.status_code == 429 and attempt < max_retries:
+                # Free tiers cap tokens per minute. Wait as long as the provider says, then retry.
+                m = re.search(r"try again in ([\d.]+)s", r.text)
+                time.sleep((float(m.group(1)) if m else 5.0) + 0.5)
+                continue
+            if r.status_code >= 400:
+                # Keep the provider's own message (e.g. unknown model, rate limit, bad key).
+                raise RuntimeError(f"{r.status_code} from {self.base_url} using model '{self.model}': {r.text[:300]}")
+            return from_openai_response(r.json())
 
 
 def make_client():

@@ -17,7 +17,9 @@ from rbi_assistant.store import ChromaStore, MemoryStore
 
 
 def cited(answer):
-    return {(d, f"para {n}") for d, n in re.findall(r"\[?([a-z0-9_]+)#para (\d+)\]?", answer)}
+    # Models sometimes emit non-breaking / narrow spaces or odd brackets around "doc#para N".
+    answer = re.sub(r"[\u00a0\u202f\u2009]", " ", answer)
+    return {(d, f"para {n}") for d, n in re.findall(r"([a-z0-9_]+)#para\s*(\d+)", answer)}
 
 
 def main(n):
